@@ -15,29 +15,51 @@
 
         <a href="{% url 'home' %}" class="logo">
             <img src="{% static 'img/logo.svg' %}" alt="">
-            <span>FOOTBALL LEAGUE</span>
+             <span>{{ site_settings.name|default:"FOOTBALL LEAGUE" }}</span>
         </a>
 
         <nav id="main-nav">
+
             <a href="{% url 'home' %}"
                class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <path d="M9 21V12h6v9"/>
+                </svg>
                 Главная
             </a>
 
             <a href="{% url 'tournaments' %}"
                class="{% if request.resolver_match.url_name == 'tournaments' %}active{% endif %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 21h8"/>
+                    <path d="M12 17v4"/>
+                    <path d="M7 4h10v8a5 5 0 0 1-10 0V4Z"/>
+                    <path d="M7 6H3v2a4 4 0 0 0 4 4"/>
+                    <path d="M17 6h4v2a4 4 0 0 1-4 4"/>
+                </svg>
                 Турниры
             </a>
 
             <a href="{% url 'players' %}"
                class="{% if request.resolver_match.url_name == 'players' %}active{% endif %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <path d="M16 3a4 4 0 0 1 0 8"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                </svg>
                 Игроки
             </a>
 
             <a href="{% url 'teams' %}"
                class="{% if request.resolver_match.url_name == 'teams' %}active{% endif %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                </svg>
                 Команды
             </a>
+
         </nav>
 
         <button type="button" class="burger-button"
