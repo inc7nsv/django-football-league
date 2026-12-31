@@ -1,7 +1,733 @@
-{% extends 'base.html' %}
 
-{% block title %}Игроки{% endblock %}
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    Игроки | {{ site_settings.name|default:"FOOTBALL LEAGUE" }}
+{% endblock %}
 
 {% block content %}
-    <h1>Игроки</h1>
+
+<section class="players-page">
+
+    <div class="container">
+
+        <!-- Хлебные крошки -->
+
+        <div class="breadcrumbs">
+            <a href="{% url 'home' %}">Главная</a>
+            <span>/</span>
+            <span>Игроки</span>
+        </div>
+
+
+        <!-- Заголовок страницы -->
+
+        <div class="players-page-heading">
+
+            <h1 class="section-title">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <path d="M16 3a4 4 0 0 1 0 8"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                </svg>
+
+                Игроки лиги
+
+            </h1>
+
+            <p>
+                Все игроки футбольной лиги и их индивидуальная
+                статистика за время участия в матчах.
+            </p>
+
+        </div>
+
+
+        <!-- Общая статистика -->
+
+        <div class="league-summary">
+
+            <!-- Всего игроков -->
+
+            <div class="league-summary-card">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <path d="M16 3a4 4 0 0 1 0 8"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                </svg>
+
+                <strong>{{ total_players|default:0 }}</strong>
+
+                <span>Всего игроков</span>
+
+            </div>
+
+
+            <!-- Полевые игроки -->
+
+            <div class="league-summary-card">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m8 3-5 3-2 5 5 3 2-3v10h8V11l2 3 5-3-2-5-5-3"/>
+                    <path d="M8 3a4 4 0 0 0 8 0"/>
+                </svg>
+
+                <strong>{{ total_outfield_players|default:0 }}</strong>
+
+                <span>Полевые игроки</span>
+
+            </div>
+
+
+            <!-- Вратари -->
+
+            <div class="league-summary-card">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+
+                <strong>{{ total_goalkeepers|default:0 }}</strong>
+
+                <span>Вратари</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Основной блок таблицы -->
+
+        <div class="teams-table-card players-table-card">
+
+
+            <!-- Поисковая строка -->
+
+            <div class="teams-search">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.35-4.35"/>
+                </svg>
+
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ search_query|default:'' }}"
+                    placeholder="Введите ФИО игрока..."
+                    aria-label="Поиск игрока"
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <!-- Фильтрация по позиции -->
+
+            <div class="players-filters">
+
+                <button
+                    type="button"
+                    class="players-filter-button {% if not selected_position or selected_position == 'all' %}active{% endif %}"
+                    data-position="all"
+                >
+                    Все игроки
+                </button>
+
+                <button
+                    type="button"
+                    class="players-filter-button {% if selected_position == 'outfield' %}active{% endif %}"
+                    data-position="outfield"
+                >
+                    Полевые
+                </button>
+
+                <button
+                    type="button"
+                    class="players-filter-button {% if selected_position == 'goalkeeper' %}active{% endif %}"
+                    data-position="goalkeeper"
+                >
+                    Вратари
+                </button>
+
+            </div>
+
+
+            <!-- Количество найденных игроков -->
+
+            <div class="teams-found">
+
+                Найдено игроков:
+
+                <strong>{{ found_players|default:0 }}</strong>
+
+            </div>
+
+
+            <!-- Таблица игроков -->
+
+            <div class="teams-table-wrapper players-table-wrapper">
+
+                <table class="teams-table players-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <!-- Порядковый номер -->
+
+                            <th class="team-number-column">
+                                №
+                            </th>
+
+
+                            <!-- Фамилия и имя -->
+
+                            <th class="player-name-column">
+
+                                <button
+                                    type="button"
+                                    class="table-sort"
+                                    data-sort="last_name"
+                                    title="Фамилия и имя игрока"
+                                >
+                                    Игрок
+                                    <span class="sort-arrows">↕</span>
+                                </button>
+
+                            </th>
+
+
+                            <!-- Команда -->
+
+                            <th class="player-club-column">
+
+                                <button
+                                    type="button"
+                                    class="table-sort"
+                                    data-sort="team"
+                                    title="Название команды"
+                                >
+                                    Команда
+                                    <span class="sort-arrows">↕</span>
+                                </button>
+
+                            </th>
+
+
+                            <!-- Позиция -->
+
+                            <th class="player-position-column">
+
+                                <button
+                                    type="button"
+                                    class="table-sort"
+                                    data-sort="position"
+                                    title="Позиция игрока"
+                                >
+                                    Позиция
+                                    <span class="sort-arrows">↕</span>
+                                </button>
+
+                            </th>
+
+
+                            <!-- Сыгранные матчи -->
+
+                            <th>
+
+                                <button
+                                    type="button"
+                                    class="table-sort"
+                                    data-sort="matches"
+                                    title="Сыгранные матчи"
+                                >
+                                    И
+                                    <span class="sort-arrows">↕</span>
+                                </button>
+
+                            </th>
+
+
+                            <!-- Забитые голы -->
+
+                            <th>
+
+                                <button
+                                    type="button"
+                                    class="table-sort"
+                                    data-sort="goals"
+                                    title="Забитые голы"
+                                >
+                                    Г
+                                    <span class="sort-arrows">↕</span>
+                                </button>
+
+                            </th>
+
+
+                            <!-- Голевые передачи -->
+
+                            <th>
+
+                                <button
+                                    type="button"
+                                    class="table-sort"
+                                    data-sort="assists"
+                                    title="Голевые передачи"
+                                >
+                                    ГП
+                                    <span class="sort-arrows">↕</span>
+                                </button>
+
+                            </th>
+
+
+                            <!-- Жёлтые карточки -->
+
+                            <th>
+
+                                <button
+                                    type="button"
+                                    class="table-sort"
+                                    data-sort="yellow_cards"
+                                    title="Жёлтые карточки"
+                                >
+                                    <span class="football-card yellow-card"></span>
+                                    <span class="sort-arrows">↕</span>
+                                </button>
+
+                            </th>
+
+
+                            <!-- Красные карточки -->
+
+                            <th>
+
+                                <button
+                                    type="button"
+                                    class="table-sort"
+                                    data-sort="red_cards"
+                                    title="Красные карточки"
+                                >
+                                    <span class="football-card red-card"></span>
+                                    <span class="sort-arrows">↕</span>
+                                </button>
+
+                            </th>
+
+
+                            <!-- Сухие матчи -->
+
+                            <th>
+
+                                <button
+                                    type="button"
+                                    class="table-sort"
+                                    data-sort="clean_sheets"
+                                    title="Сухие матчи"
+                                >
+                                    СМ
+                                    <span class="sort-arrows">↕</span>
+                                </button>
+
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for player in players %}
+
+                            <tr>
+
+                                <!-- Порядковый номер -->
+
+                                <td class="team-number-column">
+
+                                    {% if page_obj %}
+                                        {{ page_obj.start_index|add:forloop.counter0 }}
+                                    {% else %}
+                                        {{ forloop.counter }}
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- Фотография и имя игрока -->
+
+                                <td class="player-name-column">
+
+                                    <div class="table-player">
+
+                                        {% if player.photo %}
+
+                                            <img
+                                                class="table-player-photo"
+                                                src="{{ player.photo.url }}"
+                                                alt=""
+                                                loading="lazy"
+                                            >
+
+                                        {% else %}
+
+                                            <img
+                                                class="table-player-photo"
+                                                src="{% static 'img/default_player.svg' %}"
+                                                alt=""
+                                                loading="lazy"
+                                            >
+
+                                        {% endif %}
+
+                                        <a
+                                            href="{{ player.profile_url|default:'#' }}"
+                                            class="table-player-name"
+                                        >
+
+                                            <span>{{ player.last_name }}</span>
+
+                                            <span>{{ player.first_name }}</span>
+
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- Текущая команда игрока -->
+
+                                <td class="player-club-column">
+
+                                    {% if player.team %}
+
+                                        <div class="table-player-club">
+
+                                            {% if player.team.logo %}
+
+                                                <img
+                                                    src="{{ player.team.logo.url }}"
+                                                    alt=""
+                                                    loading="lazy"
+                                                >
+
+                                            {% else %}
+
+                                                <img
+                                                    src="{% static 'img/default_team.svg' %}"
+                                                    alt=""
+                                                    loading="lazy"
+                                                >
+
+                                            {% endif %}
+
+                                            <span>{{ player.team.name }}</span>
+
+                                        </div>
+
+                                    {% else %}
+
+                                        <span class="player-no-team">
+                                            Без команды
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- Позиция -->
+
+                                <td class="player-position-column">
+
+                                    {% if player.position == 'goalkeeper' %}
+
+                                        <span class="table-player-position goalkeeper-position">
+                                            Вратарь
+                                        </span>
+
+                                    {% elif player.position == 'outfield' %}
+
+                                        <span class="table-player-position outfield-position">
+                                            Полевой
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="player-stat-unavailable">
+                                            —
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- Сыгранные матчи -->
+
+                                <td>
+                                    {{ player.matches|default:0 }}
+                                </td>
+
+
+                                <!-- Забитые голы -->
+
+                                <td class="player-stat-accent">
+                                    {{ player.goals|default:0 }}
+                                </td>
+
+
+                                <!-- Голевые передачи -->
+
+                                <td class="player-stat-accent">
+                                    {{ player.assists|default:0 }}
+                                </td>
+
+
+                                <!-- Жёлтые карточки -->
+
+                                <td>
+                                    {{ player.yellow_cards|default:0 }}
+                                </td>
+
+
+                                <!-- Красные карточки -->
+
+                                <td>
+                                    {{ player.red_cards|default:0 }}
+                                </td>
+
+
+                                <!-- Сухие матчи -->
+
+                                <td>
+
+                                    {% if player.position == 'goalkeeper' %}
+
+                                        {{ player.clean_sheets|default:0 }}
+
+                                    {% else %}
+
+                                        <span class="player-stat-unavailable">
+                                            —
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+
+                        {% empty %}
+
+
+                            <!-- Пустое состояние таблицы -->
+
+                            <tr>
+
+                                <td colspan="10" class="teams-empty-cell">
+
+                                    <div class="teams-empty">
+
+                                        <div class="players-empty-icon">
+
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <circle cx="9" cy="7" r="4"/>
+                                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                                <path d="M16 3a4 4 0 0 1 0 8"/>
+                                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                            </svg>
+
+                                        </div>
+
+                                        {% if search_query or selected_position == 'outfield' or selected_position == 'goalkeeper' %}
+
+                                            <h3>Игроки не найдены</h3>
+
+                                            <p>
+                                                Попробуйте изменить поисковый
+                                                запрос или выбрать другую
+                                                категорию игроков.
+                                            </p>
+
+                                        {% else %}
+
+                                            <h3>Игроки пока не добавлены</h3>
+
+                                            <p>
+                                                Информация об игроках появится
+                                                после их добавления
+                                                в футбольную лигу.
+                                            </p>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Подсказка горизонтальной прокрутки -->
+
+            {% if players %}
+
+                <div class="teams-scroll-hint">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m7 7-5 5 5 5M2 12h20M17 7l5 5-5 5"/>
+                    </svg>
+
+                    Листайте таблицу в сторону
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- Пагинация -->
+
+            {% if page_obj.has_other_pages %}
+
+                <div class="teams-pagination">
+
+                    <span class="pagination-info">
+
+                        Показано
+                        {{ page_obj.start_index }}–{{ page_obj.end_index }}
+                        из {{ page_obj.paginator.count }}
+
+                    </span>
+
+
+                    <nav
+                        class="pagination-buttons"
+                        aria-label="Страницы игроков"
+                    >
+
+                        <!-- Предыдущая страница -->
+
+                        <button
+                            type="button"
+                            class="pagination-button"
+                            aria-label="Предыдущая страница"
+                            {% if page_obj.has_previous %}
+                                data-page="{{ page_obj.previous_page_number }}"
+                            {% else %}
+                                disabled
+                            {% endif %}
+                        >
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m15 18-6-6 6-6"/>
+                            </svg>
+
+                        </button>
+
+
+                        <!-- Номера страниц -->
+
+                        {% for page_number in page_obj.paginator.page_range %}
+
+                            <button
+                                type="button"
+                                class="pagination-button {% if page_number == page_obj.number %}active{% endif %}"
+                                data-page="{{ page_number }}"
+                                {% if page_number == page_obj.number %}
+                                    aria-current="page"
+                                {% endif %}
+                            >
+
+                                {{ page_number }}
+
+                            </button>
+
+                        {% endfor %}
+
+
+                        <!-- Следующая страница -->
+
+                        <button
+                            type="button"
+                            class="pagination-button"
+                            aria-label="Следующая страница"
+                            {% if page_obj.has_next %}
+                                data-page="{{ page_obj.next_page_number }}"
+                            {% else %}
+                                disabled
+                            {% endif %}
+                        >
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m9 18 6-6-6-6"/>
+                            </svg>
+
+                        </button>
+
+                    </nav>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Расшифровка статистических показателей -->
+
+        <div class="teams-table-legend">
+
+            <div class="legend-item">
+                <strong>И</strong> — сыгранные матчи
+            </div>
+
+            <div class="legend-item">
+                <strong>Г</strong> — забитые голы
+            </div>
+
+            <div class="legend-item">
+                <strong>ГП</strong> — голевые передачи
+            </div>
+
+            <div class="legend-item">
+                <span class="football-card yellow-card"></span>
+                — жёлтые карточки
+            </div>
+
+            <div class="legend-item">
+                <span class="football-card red-card"></span>
+                — красные карточки
+            </div>
+
+            <div class="legend-item">
+                <strong>СМ</strong> — сухие матчи
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
 {% endblock %}

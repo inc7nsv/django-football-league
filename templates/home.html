@@ -26,6 +26,7 @@
 </section>
 
 
+
 <!-- Второй блок. Матчи -->
 
 <section class="home-section">
@@ -64,99 +65,26 @@
 
                 </h3>
 
-                <div class="match">
+                <!-- Пустое состояние последних матчей -->
 
-                    <div class="match-date">
-                        27 декабря · 4 тур
-                    </div>
+                <div class="matches-empty">
 
-                    <div class="match-content">
+                    <div class="matches-empty-icon">
 
-                        <div class="match-team">
-                            <img src="{% static 'img/default_team.svg' %}" alt="">
-                            <span>Олимп</span>
-                        </div>
-
-                        <div class="match-score">3 : 1</div>
-
-                        <div class="match-team">
-                            <img src="{% static 'img/default_team.svg' %}" alt="">
-                            <span>Спартак</span>
-                        </div>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 12a9 9 0 1 0 9-9"/>
+                            <path d="M3 3v9h9"/>
+                            <path d="M12 7v5l3 2"/>
+                        </svg>
 
                     </div>
 
-                </div>
+                    <h4>Нет сыгранных матчей</h4>
 
-                <div class="match">
-
-                    <div class="match-date">
-                        27 декабря · 4 тур
-                    </div>
-
-                    <div class="match-content">
-
-                        <div class="match-team">
-                            <img src="{% static 'img/default_team.svg' %}" alt="">
-                            <span>Факел</span>
-                        </div>
-
-                        <div class="match-score">2 : 2</div>
-
-                        <div class="match-team">
-                            <img src="{% static 'img/default_team.svg' %}" alt="">
-                            <span>Атлетик</span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="match">
-
-                    <div class="match-date">
-                        26 декабря · 4 тур
-                    </div>
-
-                    <div class="match-content">
-
-                        <div class="match-team">
-                            <img src="{% static 'img/default_team.svg' %}" alt="">
-                            <span>Вымпел</span>
-                        </div>
-
-                        <div class="match-score">0 : 2</div>
-
-                        <div class="match-team">
-                            <img src="{% static 'img/default_team.svg' %}" alt="">
-                            <span>Форвард</span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="match">
-
-                    <div class="match-date">
-                        26 декабря · 4 тур
-                    </div>
-
-                    <div class="match-content">
-
-                        <div class="match-team">
-                            <img src="{% static 'img/default_team.svg' %}" alt="">
-                            <span>Легион</span>
-                        </div>
-
-                        <div class="match-score">4 : 1</div>
-
-                        <div class="match-team">
-                            <img src="{% static 'img/default_team.svg' %}" alt="">
-                            <span>Сокол</span>
-                        </div>
-
-                    </div>
+                    <p>
+                        Результаты появятся после проведения
+                        первых матчей.
+                    </p>
 
                 </div>
 
@@ -178,99 +106,25 @@
 
                 </h3>
 
-                <div class="match">
+                <!-- Пустое состояние ближайших матчей -->
 
-                    <div class="match-date">
-                        9 января · 5 тур
-                    </div>
+                <div class="matches-empty">
 
-                    <div class="match-content">
+                    <div class="matches-empty-icon">
 
-                        <div class="match-team">
-                            <img src="{% static 'img/default_team.svg' %}" alt="">
-                            <span>Олимп</span>
-                        </div>
-
-                        <div class="match-time">12:00</div>
-
-                        <div class="match-team">
-                            <img src="{% static 'img/default_team.svg' %}" alt="">
-                            <span>Факел</span>
-                        </div>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="16" rx="2"/>
+                            <path d="M16 3v4M8 3v4M3 10h18"/>
+                        </svg>
 
                     </div>
 
-                </div>
+                    <h4>Нет запланированных матчей</h4>
 
-                <div class="match">
-
-                    <div class="match-date">
-                        9 января · 5 тур
-                    </div>
-
-                    <div class="match-content">
-
-                        <div class="match-team">
-                            <img src="{% static 'img/default_team.svg' %}" alt="">
-                            <span>Спартак</span>
-                        </div>
-
-                        <div class="match-time">13:30</div>
-
-                        <div class="match-team">
-                            <img src="{% static 'img/default_team.svg' %}" alt="">
-                            <span>Вымпел</span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="match">
-
-                    <div class="match-date">
-                        10 января · 5 тур
-                    </div>
-
-                    <div class="match-content">
-
-                        <div class="match-team">
-                            <img src="{% static 'img/default_team.svg' %}" alt="">
-                            <span>Атлетик</span>
-                        </div>
-
-                        <div class="match-time">12:00</div>
-
-                        <div class="match-team">
-                            <img src="{% static 'img/default_team.svg' %}" alt="">
-                            <span>Легион</span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="match">
-
-                    <div class="match-date">
-                        10 января · 5 тур
-                    </div>
-
-                    <div class="match-content">
-
-                        <div class="match-team">
-                            <img src="{% static 'img/default_team.svg' %}" alt="">
-                            <span>Сокол</span>
-                        </div>
-
-                        <div class="match-time">13:30</div>
-
-                        <div class="match-team">
-                            <img src="{% static 'img/default_team.svg' %}" alt="">
-                            <span>Форвард</span>
-                        </div>
-
-                    </div>
+                    <p>
+                        Расписание появится после добавления
+                        предстоящих матчей.
+                    </p>
 
                 </div>
 
@@ -279,9 +133,11 @@
         </div>
 
         <div class="section-link">
+
             <a href="{% url 'tournaments' %}">
                 Посмотреть все матчи <span>→</span>
             </a>
+
         </div>
 
     </div>
@@ -462,15 +318,6 @@
 
                     <h3>Нет данных</h3>
 
-                    <div class="team-information">
-
-                        <p>
-                            <span>Год основания:</span>
-                            —
-                        </p>
-
-                    </div>
-
                     <div class="team-players">
 
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -485,7 +332,9 @@
                     </div>
 
                     <span class="team-details">
-                        Подробнее →
+                         <a href=#>
+                            Подробнее →
+                         </a>
                     </span>
 
                 </article>
@@ -495,7 +344,7 @@
         </div>
 
         <div class="section-link">
-            <a href="{% url 'teams' %}">
+            <a href=#>
                 Посмотреть все команды <span>→</span>
             </a>
         </div>

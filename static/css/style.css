@@ -1751,3 +1751,687 @@ header nav a svg {
     }
 
 }
+
+
+/* ========================================
+   ПУСТОЕ СОСТОЯНИЕ ТАБЛИЦЫ КОМАНД
+======================================== */
+
+.teams-table .teams-empty-cell {
+    padding: 45px 20px;
+    background-color: #ffffff;
+    white-space: normal;
+}
+
+
+/* Контейнер пустого состояния */
+
+.teams-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+}
+
+
+/* Стандартная эмблема */
+
+.teams-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 5px;
+    background-color: #edf2ef;
+    border-radius: 50%;
+}
+
+.teams-empty-icon img {
+    display: block;
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+
+/* Заголовок и описание */
+
+.teams-empty h3 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.teams-empty p {
+    max-width: 420px;
+    margin: 0;
+    color: #78827b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* Скрытие неиспользуемых элементов */
+
+.teams-pagination[hidden],
+.teams-scroll-hint[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   АДАПТАЦИЯ ПУСТОГО СОСТОЯНИЯ
+======================================== */
+
+@media (max-width: 1100px) {
+
+    /* Убираем горизонтальную прокрутку,
+       если в таблице отсутствуют команды */
+
+    .teams-table:has(.teams-empty-cell) {
+        min-width: 0;
+    }
+
+    /* Скрываем заголовки пустой таблицы */
+
+    .teams-table:has(.teams-empty-cell) thead {
+        display: none;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .teams-table .teams-empty-cell {
+        padding: 35px 15px;
+    }
+
+    .teams-empty {
+        gap: 12px;
+    }
+
+    .teams-empty-icon {
+        width: 65px;
+        height: 65px;
+    }
+
+    .teams-empty-icon img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .teams-empty h3 {
+        font-size: 17px;
+    }
+
+    .teams-empty p {
+        font-size: 13px;
+    }
+
+}
+
+
+@media (max-width: 380px) {
+
+    .teams-table .teams-empty-cell {
+        padding: 30px 10px;
+    }
+
+    .teams-empty h3 {
+        font-size: 16px;
+    }
+
+    .teams-empty p {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ========================================
+   ПУСТОЕ СОСТОЯНИЕ МАТЧЕЙ
+======================================== */
+
+.matches-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 260px;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+
+/* Иконка пустого состояния */
+
+.matches-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 5px;
+    background-color: #edf2ef;
+    border-radius: 50%;
+}
+
+.matches-empty-icon svg {
+    width: 38px;
+    height: 38px;
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.45;
+}
+
+
+/* Заголовок */
+
+.matches-empty h4 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+
+/* Описание */
+
+.matches-empty p {
+    max-width: 300px;
+    margin: 0;
+    color: #78827b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ
+======================================== */
+
+@media (max-width: 768px) {
+
+    .matches-empty {
+        min-height: 220px;
+        padding: 25px 15px;
+        gap: 12px;
+    }
+
+    .matches-empty-icon {
+        width: 65px;
+        height: 65px;
+    }
+
+    .matches-empty-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .matches-empty h4 {
+        font-size: 17px;
+    }
+
+    .matches-empty p {
+        font-size: 13px;
+    }
+
+}
+
+
+@media (max-width: 380px) {
+
+    .matches-empty {
+        min-height: 200px;
+        padding: 20px 10px;
+    }
+
+    .matches-empty h4 {
+        font-size: 16px;
+    }
+
+    .matches-empty p {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ========================================
+   СТРАНИЦА ИГРОКОВ
+======================================== */
+
+.players-page {
+    padding: 30px 0 45px;
+}
+
+
+/* Заголовок страницы */
+
+.players-page-heading {
+    margin-bottom: 28px;
+}
+
+.players-page-heading .section-title {
+    margin-bottom: 14px;
+    font-size: 34px;
+}
+
+.players-page-heading p {
+    margin: 0;
+    color: #78827b;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   ФИЛЬТРАЦИЯ ПО ПОЗИЦИИ
+======================================== */
+
+.players-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.players-filter-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    background-color: #f5f7f6;
+    border: 1px solid #e0e6e2;
+    border-radius: 7px;
+    color: var(--primary-color);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color 0.2s,
+        color 0.2s,
+        border-color 0.2s;
+}
+
+.players-filter-button:hover {
+    border-color: var(--primary-color);
+}
+
+.players-filter-button.active {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--additional-color);
+}
+
+
+/* ========================================
+   ТАБЛИЦА ИГРОКОВ
+======================================== */
+
+.players-table {
+    min-width: 940px;
+}
+
+.players-table tbody td {
+    height: 76px;
+}
+
+
+/* Столбец игрока */
+
+.players-table .player-name-column {
+    width: 245px;
+    min-width: 245px;
+    padding-left: 12px;
+    padding-right: 20px;
+    text-align: left;
+}
+
+.table-player {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+
+/* Фотография игрока */
+
+.table-player-photo {
+    display: block;
+    width: 46px;
+    height: 58px;
+    flex-shrink: 0;
+    background-color: #e7ece9;
+    border-radius: 6px;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* Фамилия и имя */
+
+.table-player-name {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 5px;
+    min-width: 0;
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    text-underline-offset: 4px;
+    transition: opacity 0.2s;
+}
+
+.table-player-name span {
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.table-player-name:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+
+/* ========================================
+   ТЕКУЩАЯ КОМАНДА ИГРОКА
+======================================== */
+
+.players-table .player-club-column {
+    min-width: 150px;
+    text-align: left;
+}
+
+.table-player-club {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.table-player-club img {
+    display: block;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.table-player-club span {
+    color: #46534b;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.player-no-team {
+    color: #8b968e;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   ПОЗИЦИЯ ИГРОКА
+======================================== */
+
+.players-table .player-position-column {
+    min-width: 105px;
+}
+
+.table-player-position {
+    display: inline-block;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.goalkeeper-position {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.outfield-position {
+    color: #68776d;
+    font-weight: 500;
+}
+
+
+/* ========================================
+   ИНДИВИДУАЛЬНАЯ СТАТИСТИКА
+======================================== */
+
+.players-table .player-stat-accent {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.player-stat-unavailable {
+    color: #a2afa6;
+    font-weight: 400;
+}
+
+
+/* ========================================
+   ПУСТОЕ СОСТОЯНИЕ
+======================================== */
+
+.players-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 5px;
+    background-color: #edf2ef;
+    border-radius: 50%;
+}
+
+.players-empty-icon svg {
+    width: 38px;
+    height: 38px;
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.45;
+}
+
+
+/* ========================================
+   АДАПТАЦИЯ СТРАНИЦЫ ИГРОКОВ
+======================================== */
+
+@media (max-width: 1100px) {
+
+    /* Закрепляем столбец игрока */
+
+    .players-table .player-name-column {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        border-right: 1px solid #e5e9e6;
+        box-shadow: 3px 0 5px rgba(0, 0, 0, 0.035);
+    }
+
+    .players-table thead .player-name-column {
+        z-index: 3;
+        background-color: #edf2ef;
+    }
+
+    .players-table tbody .player-name-column {
+        background-color: var(--team-row-background);
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .players-page {
+        padding: 22px 0 30px;
+    }
+
+
+    /* Заголовок */
+
+    .players-page-heading {
+        margin-bottom: 20px;
+    }
+
+    .players-page-heading .section-title {
+        margin-bottom: 10px;
+        font-size: 26px;
+    }
+
+    .players-page-heading p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+
+    /* Фильтрация */
+
+    .players-filters {
+        flex-wrap: nowrap;
+        gap: 6px;
+        margin-bottom: 15px;
+    }
+
+    .players-filter-button {
+        flex: 1;
+        min-width: 0;
+        padding: 9px 7px;
+        font-size: 12px;
+    }
+
+
+    /* Таблица */
+
+    .players-table {
+        min-width: 790px;
+        font-size: 13px;
+    }
+
+    .players-table tbody td {
+        height: 64px;
+    }
+
+
+    /* Столбец игрока */
+
+    .players-table .player-name-column {
+        width: 160px;
+        min-width: 160px;
+        padding-left: 8px;
+        padding-right: 10px;
+    }
+
+    .table-player {
+        gap: 8px;
+    }
+
+    .table-player-photo {
+        width: 34px;
+        height: 44px;
+        border-radius: 5px;
+    }
+
+    .table-player-name {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+
+    /* Команда игрока */
+
+    .players-table .player-club-column {
+        min-width: 125px;
+    }
+
+    .table-player-club img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .table-player-club span {
+        font-size: 12px;
+    }
+
+
+    /* Позиция */
+
+    .players-table .player-position-column {
+        min-width: 90px;
+    }
+
+    .table-player-position {
+        font-size: 12px;
+    }
+
+
+    /* Пустое состояние */
+
+    .players-empty-icon {
+        width: 65px;
+        height: 65px;
+    }
+
+    .players-empty-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+
+}
+
+
+@media (max-width: 380px) {
+
+    .players-filter-button {
+        padding: 9px 5px;
+        font-size: 11px;
+    }
+
+    .players-table .player-name-column {
+        width: 145px;
+        min-width: 145px;
+    }
+
+    .table-player-photo {
+        width: 30px;
+        height: 39px;
+    }
+
+    .table-player-name {
+        font-size: 11px;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .players-filter-button,
+    .table-player-name {
+        transition: none;
+    }
+
+}
