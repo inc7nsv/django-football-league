@@ -3,7 +3,7 @@ from django.core.validators import RegexValidator
 
 
 class SiteSettings(models.Model):
-    """ Название проекта """
+
     # Настройка названия сайта
     name = models.CharField(
         max_length=100,
