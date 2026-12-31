@@ -9,8 +9,20 @@
 
     <style>
     :root {
+
         --primary-color: {{ site_settings.primary_color|default:"#163d2b" }};
         --additional-color: {{ site_settings.additional_color|default:"#ffffff" }};
+
+        {% if site_settings.background_image %}
+
+            --hero-background: url("{{ site_settings.background_image.url }}");
+
+        {% else %}
+
+            --hero-background: url("{% static 'img/background_img.jpg' %}");
+
+        {% endif %}
+
         }
     </style>
 
@@ -21,7 +33,17 @@
     <header>
 
         <a href="{% url 'home' %}" class="logo">
-            <img src="{% static 'img/logo.svg' %}" alt="">
+
+            {% if site_settings.logo %}
+
+                <img src="{{ site_settings.logo.url }}" alt="Логотип">
+
+            {% else %}
+
+                <img src="{% static 'img/logo.svg' %}" alt="Логотип">
+
+            {% endif %}
+
              <span>{{ site_settings.name|default:"FOOTBALL LEAGUE" }}</span>
         </a>
 
@@ -96,9 +118,18 @@
                 <div class="footer-about">
 
                     <a href="{% url 'home' %}" class="logo">
+                        <!-- Логотип -->
+                        {% if site_settings.logo %}
 
-                        <img src="{% static 'img/logo.svg' %}" alt="">
+                            <img src="{{ site_settings.logo.url }}" alt="Логотип">
 
+                        {% else %}
+
+                            <img src="{% static 'img/logo.svg' %}" alt="Логотип">
+
+                        {% endif %}
+
+                        <!-- Название проекта -->
                         <span>
                             {{ site_settings.name|default:"FOOTBALL LEAGUE" }}
                         </span>

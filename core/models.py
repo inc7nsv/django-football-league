@@ -11,6 +11,13 @@ class SiteSettings(models.Model):
         verbose_name="Название сайта"
     )
 
+    # Логотип сайта
+    logo = models.ImageField(
+        upload_to="logos/",
+        blank=True,
+        verbose_name="Логотип сайта"
+    )
+
     # Заголовок главной страницы
     title = models.CharField(
         max_length=100,
@@ -25,6 +32,13 @@ class SiteSettings(models.Model):
                 "Актуальные результаты матчей, расписание турниров "
                 "и статистика участников — всё о жизни нашей футбольной лиги.",
         verbose_name="Описание главной страницы"
+    )
+
+    # Фоновое изображение главной страницы
+    background_image = models.ImageField(
+        upload_to="backgrounds/",
+        blank=True,
+        verbose_name="Фоновое изображение главной страницы"
     )
 
     # Настройка основного цвета сайта

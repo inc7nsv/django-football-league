@@ -151,7 +151,7 @@ header nav a svg {
             rgba(0, 0, 0, 0.25),
             rgba(0, 0, 0, 0.78)
         ),
-        url("../img/background_img.jpg");
+        var(--hero-background);
 
     background-size: cover;
     background-position: center;
