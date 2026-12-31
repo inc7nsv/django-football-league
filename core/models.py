@@ -11,6 +11,22 @@ class SiteSettings(models.Model):
         verbose_name="Название сайта"
     )
 
+    # Заголовок главной страницы
+    title = models.CharField(
+        max_length=100,
+        default="Любительская футбольная лига",
+        verbose_name="Заголовок главной страницы"
+    )
+
+    # Описание главной страницы
+    description = models.TextField(
+        max_length=500,
+        default="Единое пространство для команд, игроков и болельщиков. "
+                "Актуальные результаты матчей, расписание турниров "
+                "и статистика участников — всё о жизни нашей футбольной лиги.",
+        verbose_name="Описание главной страницы"
+    )
+
     # Настройка основного цвета сайта
     primary_color = models.CharField(
         max_length=7,
