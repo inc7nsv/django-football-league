@@ -7,6 +7,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
+    <style>
+    :root {
+        --primary-color: {{ site_settings.primary_color|default:"#163d2b" }};
+        --additional-color: {{ site_settings.additional_color|default:"#ffffff" }};
+        }
+    </style>
+
     <title>{% block title %}{% endblock %}</title>
 </head>
 <body>

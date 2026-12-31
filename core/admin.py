@@ -1,9 +1,11 @@
 from django.contrib import admin
 from .models import SiteSettings
+from .forms import SiteSettingsForm
 
 
 @admin.register(SiteSettings)
 class SiteSettingsAdmin(admin.ModelAdmin):
+    form = SiteSettingsForm
 
     def has_add_permission(self, request):
         if SiteSettings.objects.exists():

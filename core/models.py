@@ -1,13 +1,42 @@
 from django.db import models
+from django.core.validators import RegexValidator
 
 
 class SiteSettings(models.Model):
     """ Название проекта """
+    # Настройка названия сайта
     name = models.CharField(
         max_length=100,
         default="FOOTBALL LEAGUE",
         verbose_name="Название сайта"
     )
+
+    # Настройка основного цвета сайта
+    primary_color = models.CharField(
+        max_length=7,
+        default="#163d2b",
+        verbose_name="Основной цвет сайта",
+        validators=[
+            RegexValidator(
+                regex=r"\A#[0-9a-fA-F]{6}\Z",
+                message="Введите корректный HEX-код цвета."
+            )
+        ]
+    )
+
+    # Настройка дополнительного цвета
+    additional_color = models.CharField(
+        max_length=7,
+        default="#FFFFFF",
+        verbose_name="Дополнительный цвет сайта",
+        validators=[
+            RegexValidator(
+                regex=r"\A#[0-9a-fA-F]{6}\Z",
+                message="Введите корректный HEX-код цвета."
+            )
+        ]
+    )
+
 
     class Meta:
         verbose_name = "Настройки сайта"
