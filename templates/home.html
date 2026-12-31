@@ -1,7 +1,515 @@
 {% extends 'base.html' %}
+{% load static %}
 
-{% block title %}Главная{% endblock %}
+{% block title %}
+    Главная | {{ site_settings.name|default:"FOOTBALL LEAGUE" }}
+{% endblock %}
 
 {% block content %}
-    <h1>Главная страница</h1>
+
+<!-- Первый блок. Приветствие -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Любительская футбольная лига</h1>
+
+        <div class="hero-divider"></div>
+
+        <p>
+            Единое пространство для команд, игроков и болельщиков.
+            Актуальные результаты матчей, расписание турниров
+            и статистика участников — всё о жизни нашей
+            футбольной лиги.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- Второй блок. Турниры -->
+
+<section class="home-section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 21h8"/>
+                <path d="M12 17v4"/>
+                <path d="M7 4h10v8a5 5 0 0 1-10 0V4Z"/>
+                <path d="M7 6H3v2a4 4 0 0 0 4 4"/>
+                <path d="M17 6h4v2a4 4 0 0 1-4 4"/>
+            </svg>
+
+            Турниры
+
+        </h2>
+
+        <div class="matches-grid">
+
+            <!-- Последние матчи -->
+
+            <div class="matches-card">
+
+                <h3 class="matches-title">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 9-9"/>
+                        <path d="M3 3v9h9"/>
+                        <path d="M12 7v5l3 2"/>
+                    </svg>
+
+                    Последние матчи
+
+                </h3>
+
+                <div class="match">
+
+                    <div class="match-date">
+                        27 декабря · 4 тур
+                    </div>
+
+                    <div class="match-content">
+
+                        <div class="match-team">
+                            <img src="{% static 'img/default_team.svg' %}" alt="">
+                            <span>Олимп</span>
+                        </div>
+
+                        <div class="match-score">3 : 1</div>
+
+                        <div class="match-team">
+                            <img src="{% static 'img/default_team.svg' %}" alt="">
+                            <span>Спартак</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="match">
+
+                    <div class="match-date">
+                        27 декабря · 4 тур
+                    </div>
+
+                    <div class="match-content">
+
+                        <div class="match-team">
+                            <img src="{% static 'img/default_team.svg' %}" alt="">
+                            <span>Факел</span>
+                        </div>
+
+                        <div class="match-score">2 : 2</div>
+
+                        <div class="match-team">
+                            <img src="{% static 'img/default_team.svg' %}" alt="">
+                            <span>Атлетик</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="match">
+
+                    <div class="match-date">
+                        26 декабря · 4 тур
+                    </div>
+
+                    <div class="match-content">
+
+                        <div class="match-team">
+                            <img src="{% static 'img/default_team.svg' %}" alt="">
+                            <span>Вымпел</span>
+                        </div>
+
+                        <div class="match-score">0 : 2</div>
+
+                        <div class="match-team">
+                            <img src="{% static 'img/default_team.svg' %}" alt="">
+                            <span>Форвард</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="match">
+
+                    <div class="match-date">
+                        26 декабря · 4 тур
+                    </div>
+
+                    <div class="match-content">
+
+                        <div class="match-team">
+                            <img src="{% static 'img/default_team.svg' %}" alt="">
+                            <span>Легион</span>
+                        </div>
+
+                        <div class="match-score">4 : 1</div>
+
+                        <div class="match-team">
+                            <img src="{% static 'img/default_team.svg' %}" alt="">
+                            <span>Сокол</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Ближайшие матчи -->
+
+            <div class="matches-card">
+
+                <h3 class="matches-title">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M16 3v4M8 3v4M3 10h18"/>
+                    </svg>
+
+                    Ближайшие матчи
+
+                </h3>
+
+                <div class="match">
+
+                    <div class="match-date">
+                        9 января · 5 тур
+                    </div>
+
+                    <div class="match-content">
+
+                        <div class="match-team">
+                            <img src="{% static 'img/default_team.svg' %}" alt="">
+                            <span>Олимп</span>
+                        </div>
+
+                        <div class="match-time">12:00</div>
+
+                        <div class="match-team">
+                            <img src="{% static 'img/default_team.svg' %}" alt="">
+                            <span>Факел</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="match">
+
+                    <div class="match-date">
+                        9 января · 5 тур
+                    </div>
+
+                    <div class="match-content">
+
+                        <div class="match-team">
+                            <img src="{% static 'img/default_team.svg' %}" alt="">
+                            <span>Спартак</span>
+                        </div>
+
+                        <div class="match-time">13:30</div>
+
+                        <div class="match-team">
+                            <img src="{% static 'img/default_team.svg' %}" alt="">
+                            <span>Вымпел</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="match">
+
+                    <div class="match-date">
+                        10 января · 5 тур
+                    </div>
+
+                    <div class="match-content">
+
+                        <div class="match-team">
+                            <img src="{% static 'img/default_team.svg' %}" alt="">
+                            <span>Атлетик</span>
+                        </div>
+
+                        <div class="match-time">12:00</div>
+
+                        <div class="match-team">
+                            <img src="{% static 'img/default_team.svg' %}" alt="">
+                            <span>Легион</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="match">
+
+                    <div class="match-date">
+                        10 января · 5 тур
+                    </div>
+
+                    <div class="match-content">
+
+                        <div class="match-team">
+                            <img src="{% static 'img/default_team.svg' %}" alt="">
+                            <span>Сокол</span>
+                        </div>
+
+                        <div class="match-time">13:30</div>
+
+                        <div class="match-team">
+                            <img src="{% static 'img/default_team.svg' %}" alt="">
+                            <span>Форвард</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="section-link">
+            <a href="{% url 'tournaments' %}">
+                Посмотреть все турниры <span>→</span>
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Третий блок. Лучшие игроки -->
+
+<section class="home-section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <path d="M16 3a4 4 0 0 1 0 8"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            </svg>
+
+            Лучшие игроки
+
+        </h2>
+
+        <div class="players-grid">
+
+            <!-- Лучший игрок -->
+
+            <article class="player-card">
+
+                <img class="player-photo"
+                     src="{% static 'img/default_player.svg' %}"
+                     alt="Фотография игрока отсутствует">
+
+                <div class="player-info">
+
+                    <div class="player-category">
+                        Лучший игрок
+                    </div>
+
+                    <h3>Нет данных</h3>
+
+                    <p class="player-team">Нет данных</p>
+
+                    <div class="player-stat">
+                        <strong>0</strong>
+                        <span>Рейтинг</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Лучший бомбардир -->
+
+            <article class="player-card">
+
+                <img class="player-photo"
+                     src="{% static 'img/default_player.svg' %}"
+                     alt="Фотография игрока отсутствует">
+
+                <div class="player-info">
+
+                    <div class="player-category">
+                        Лучший бомбардир
+                    </div>
+
+                    <h3>Нет данных</h3>
+
+                    <p class="player-team">Нет данных</p>
+
+                    <div class="player-stat">
+                        <strong>0</strong>
+                        <span>Голов</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Лучший ассистент -->
+
+            <article class="player-card">
+
+                <img class="player-photo"
+                     src="{% static 'img/default_player.svg' %}"
+                     alt="Фотография игрока отсутствует">
+
+                <div class="player-info">
+
+                    <div class="player-category">
+                        Лучший ассистент
+                    </div>
+
+                    <h3>Нет данных</h3>
+
+                    <p class="player-team">Нет данных</p>
+
+                    <div class="player-stat">
+                        <strong>0</strong>
+                        <span>Передач</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Лучший вратарь -->
+
+            <article class="player-card">
+
+                <img class="player-photo"
+                     src="{% static 'img/default_player.svg' %}"
+                     alt="Фотография игрока отсутствует">
+
+                <div class="player-info">
+
+                    <div class="player-category">
+                        Лучший вратарь
+                    </div>
+
+                    <h3>Нет данных</h3>
+
+                    <p class="player-team">Нет данных</p>
+
+                    <div class="player-stat">
+                        <strong>0</strong>
+                        <span>Сухих матчей</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <div class="section-link">
+            <a href="{% url 'players' %}">
+                Посмотреть всех игроков <span>→</span>
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Четвёртый блок. Команды -->
+
+<section class="home-section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+            </svg>
+
+            Команды лиги
+
+        </h2>
+
+        <div class="teams-grid">
+
+            {% for item in "1234" %}
+
+                <article class="team-card">
+
+                    <img class="team-logo"
+                         src="{% static 'img/default_team.svg' %}"
+                         alt="Эмблема команды отсутствует">
+
+                    <h3>Нет данных</h3>
+
+                    <div class="team-information">
+
+                        <p>
+                            <span>Город:</span>
+                            Нет данных
+                        </p>
+
+                        <p>
+                            <span>Год основания:</span>
+                            —
+                        </p>
+
+                    </div>
+
+                    <div class="team-players">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <path d="M16 3a4 4 0 0 1 0 8"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        </svg>
+
+                        0 игроков
+
+                    </div>
+
+                    <span class="team-details">
+                        Подробнее →
+                    </span>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="section-link">
+            <a href="{% url 'teams' %}">
+                Посмотреть все команды <span>→</span>
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
 {% endblock %}

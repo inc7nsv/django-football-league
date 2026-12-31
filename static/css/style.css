@@ -1,10 +1,37 @@
+/* ========================================
+   Общие стили
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
+    background-color: #f5f7f6;
+    color: #202823;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 30px;
 }
 
 
-/* Шапка сайта */
+/* ========================================
+   Шапка сайта
+======================================== */
 
 header {
     display: flex;
@@ -13,7 +40,7 @@ header {
     gap: 20px;
     padding: 20px 40px;
     background-color: var(--primary-color);
-    color: white;
+    color: var(--additional-color);
 }
 
 
@@ -23,17 +50,24 @@ header {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: white;
+    color: var(--additional-color);
     text-decoration: none;
     font-size: 24px;
     font-weight: bold;
     white-space: nowrap;
+    min-width: 0;
 }
 
 .logo img {
     width: 36px;
     height: 36px;
     object-fit: contain;
+    flex-shrink: 0;
+}
+
+.logo span {
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 
@@ -42,13 +76,14 @@ header {
 header nav {
     display: flex;
     gap: 25px;
+    flex-shrink: 0;
 }
 
 header nav a {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: white;
+    color: var(--additional-color);
     text-decoration: none;
     font-size: 16px;
     padding: 8px 0;
@@ -61,7 +96,7 @@ header nav a:hover {
 }
 
 header nav a.active {
-    border-bottom-color: white;
+    border-bottom-color: var(--additional-color);
 }
 
 header nav a svg {
@@ -75,6 +110,7 @@ header nav a svg {
     flex-shrink: 0;
 }
 
+
 /* Бургер */
 
 .burger-button {
@@ -86,7 +122,7 @@ header nav a svg {
     padding: 0;
     background: transparent;
     border: none;
-    color: white;
+    color: var(--additional-color);
     cursor: pointer;
     flex-shrink: 0;
 }
@@ -97,7 +133,519 @@ header nav a svg {
 }
 
 
-/* Мобильная адаптация */
+/* ========================================
+   Первый блок. Приветствие
+======================================== */
+
+.hero {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 30px;
+
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.25),
+            rgba(0, 0, 0, 0.78)
+        ),
+        url("../img/background_img.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #17241c;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 950px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.hero-content h1 {
+    margin: 0 auto;
+    max-width: 850px;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.15;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 3px 20px rgba(0, 0, 0, 0.25);
+}
+
+.hero-divider {
+    width: 65px;
+    height: 3px;
+    background-color: #ffffff;
+    margin: 30px auto;
+    border-radius: 2px;
+}
+
+.hero-content p {
+    max-width: 750px;
+    margin: 0 auto;
+    font-size: 19px;
+    line-height: 1.8;
+    color: #f1f1f1;
+}
+
+
+/* ========================================
+   Общие стили блоков главной страницы
+======================================== */
+
+.home-section {
+    padding: 40px 0;
+}
+
+.home-section + .home-section {
+    padding-top: 15px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 0 0 25px;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.section-title svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.section-link {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+.section-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.section-link a:hover {
+    opacity: 1;
+}
+
+.section-link a span {
+    font-size: 19px;
+    transition: transform 0.2s;
+}
+
+.section-link a:hover span {
+    transform: translateX(4px);
+}
+
+
+/* ========================================
+   Второй блок. Турниры
+======================================== */
+
+.matches-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.matches-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e6e2;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.035);
+}
+
+.matches-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e5e9e6;
+    color: var(--primary-color);
+    font-size: 20px;
+}
+
+.matches-title svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.match {
+    padding: 17px 0;
+    border-bottom: 1px solid #e9edea;
+}
+
+.match:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.match-date {
+    margin-bottom: 12px;
+    color: #78827b;
+    font-size: 12px;
+    text-align: center;
+}
+
+.match-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+}
+
+.match-team {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.match-team:last-child {
+    flex-direction: row-reverse;
+}
+
+.match-team img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.match-team span {
+    overflow-wrap: anywhere;
+}
+
+.match-score {
+    color: var(--primary-color);
+    font-size: 23px;
+    font-weight: 800;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.match-time {
+    color: var(--primary-color);
+    font-size: 19px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   Третий блок. Лучшие игроки
+======================================== */
+
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.player-card {
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid #e0e6e2;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.035);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.player-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.player-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center;
+    background-color: #e7ece9;
+}
+
+.player-info {
+    padding: 20px;
+}
+
+.player-category {
+    min-height: 34px;
+    margin-bottom: 8px;
+    color: var(--primary-color);
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.player-info h3 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.player-team {
+    margin: 0;
+    color: #78827b;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.player-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e9e6;
+}
+
+.player-stat strong {
+    color: var(--primary-color);
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.player-stat span {
+    color: #78827b;
+    font-size: 13px;
+}
+
+
+/* ========================================
+   Четвёртый блок. Команды
+======================================== */
+
+.teams-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.team-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #e0e6e2;
+    border-radius: 12px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.035);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.team-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.team-logo {
+    display: block;
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    margin-bottom: 18px;
+}
+
+.team-card h3 {
+    margin: 0 0 15px;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.team-information {
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.team-information p {
+    margin: 7px 0;
+    color: #78827b;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.team-information p span {
+    color: #46534b;
+}
+
+.team-players {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #e5e9e6;
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.team-players svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.team-details {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--primary-color);
+    font-size: 13px;
+    opacity: 0.65;
+}
+
+
+/* ========================================
+   Подвал сайта
+======================================== */
+
+.site-footer {
+    margin-top: 30px;
+    padding: 45px 0 20px;
+    background-color: var(--primary-color);
+    color: var(--additional-color);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding-bottom: 35px;
+}
+
+.footer-about {
+    max-width: 450px;
+    min-width: 0;
+}
+
+.footer-about .logo {
+    margin-bottom: 20px;
+    white-space: normal;
+}
+
+.footer-about .logo span {
+    overflow: visible;
+    overflow-wrap: anywhere;
+}
+
+.footer-about p {
+    max-width: 350px;
+    margin: 0 0 20px;
+    font-size: 14px;
+    line-height: 1.7;
+    opacity: 0.8;
+}
+
+.footer-opensource {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+}
+
+.footer-opensource svg,
+.footer-navigation svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.footer-navigation {
+    min-width: 180px;
+}
+
+.footer-navigation h3 {
+    margin: 0 0 18px;
+    font-size: 17px;
+}
+
+.footer-navigation nav {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.footer-navigation a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--additional-color);
+    text-decoration: none;
+    font-size: 14px;
+    transition: opacity 0.2s;
+}
+
+.footer-navigation a:hover {
+    opacity: 0.65;
+}
+
+.footer-bottom {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 6px 0;
+    font-size: 12px;
+    line-height: 1.5;
+    opacity: 0.8;
+}
+
+
+/* ========================================
+   Адаптация для планшетов
+======================================== */
 
 @media (max-width: 1000px) {
 
@@ -143,6 +691,306 @@ header nav a svg {
     header nav a {
         align-self: flex-start;
         padding: 12px 0;
+    }
+
+    .container {
+        padding: 0 24px;
+    }
+
+    .hero {
+        min-height: 440px;
+        padding: 60px 24px;
+    }
+
+    .hero-content p {
+        font-size: 17px;
+    }
+
+    .matches-grid {
+        gap: 16px;
+    }
+
+    .matches-card {
+        padding: 18px;
+    }
+
+    .match-content {
+        grid-template-columns: minmax(0, 1fr) 65px minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .match-team {
+        gap: 6px;
+        font-size: 12px;
+    }
+
+    .match-team img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .players-grid,
+    .teams-grid {
+        gap: 16px;
+    }
+
+    .player-info {
+        padding: 15px;
+    }
+
+    .team-card {
+        padding: 20px 12px;
+    }
+
+}
+
+
+/* ========================================
+   Адаптация для мобильных устройств
+======================================== */
+
+@media (max-width: 768px) {
+
+    .container {
+        padding: 0 16px;
+    }
+
+    .hero {
+        min-height: 420px;
+        padding: 55px 20px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(28px, 6vw, 42px);
+        letter-spacing: 0;
+    }
+
+    .hero-divider {
+        width: 45px;
+        margin: 23px auto;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .home-section {
+        padding: 28px 0;
+    }
+
+    .home-section + .home-section {
+        padding-top: 8px;
+    }
+
+    .section-title {
+        font-size: 24px;
+        gap: 9px;
+        margin-bottom: 18px;
+    }
+
+    .section-title svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .section-link {
+        margin-top: 16px;
+    }
+
+    .section-link a {
+        font-size: 13px;
+    }
+
+    .matches-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .matches-title {
+        font-size: 18px;
+    }
+
+    .match-team {
+        font-size: 13px;
+    }
+
+    .match-score {
+        font-size: 21px;
+    }
+
+    .match-time {
+        font-size: 17px;
+    }
+
+    .players-grid,
+    .teams-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .player-info {
+        padding: 13px;
+    }
+
+    .player-category {
+        font-size: 11px;
+        min-height: 30px;
+    }
+
+    .player-info h3 {
+        font-size: 16px;
+    }
+
+    .player-team {
+        font-size: 12px;
+    }
+
+    .player-stat {
+        margin-top: 13px;
+        padding-top: 12px;
+    }
+
+    .player-stat strong {
+        font-size: 28px;
+    }
+
+    .player-stat span {
+        font-size: 12px;
+    }
+
+    .team-card {
+        padding: 18px 10px;
+    }
+
+    .team-logo {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 13px;
+    }
+
+    .team-card h3 {
+        font-size: 17px;
+        margin-bottom: 10px;
+    }
+
+    .team-information p {
+        font-size: 12px;
+    }
+
+    .team-players {
+        font-size: 12px;
+    }
+
+    .team-details {
+        font-size: 12px;
+        margin-top: 13px;
+    }
+
+    .site-footer {
+        margin-top: 15px;
+        padding: 28px 0 16px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 25px;
+        padding-bottom: 25px;
+    }
+
+    .footer-about {
+        max-width: 100%;
+    }
+
+    .footer-about .logo {
+        margin-bottom: 12px;
+    }
+
+    .footer-about p {
+        font-size: 13px;
+        margin-bottom: 14px;
+    }
+
+    .footer-navigation {
+        width: 100%;
+    }
+
+    .footer-navigation nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .footer-navigation a {
+        font-size: 13px;
+    }
+
+    .footer-bottom p {
+        font-size: 11px;
+    }
+
+}
+
+
+/* ========================================
+   Маленькие экраны
+======================================== */
+
+@media (max-width: 380px) {
+
+    .container {
+        padding: 0 12px;
+    }
+
+    .hero {
+        min-height: 380px;
+        padding: 40px 16px;
+    }
+
+    .matches-card {
+        padding: 14px;
+    }
+
+    .match-content {
+        grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr);
+    }
+
+    .match-team,
+    .match-team:last-child {
+        flex-direction: column;
+        text-align: center;
+        font-size: 12px;
+    }
+
+    .player-info {
+        padding: 10px;
+    }
+
+    .player-category {
+        font-size: 11px;
+    }
+
+    .team-card {
+        padding: 15px 8px;
+    }
+
+}
+
+
+/* Уменьшение анимаций по настройкам пользователя */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .player-card,
+    .team-card,
+    .section-link a,
+    .section-link a span {
+        transition: none;
+    }
+
+    .player-card:hover,
+    .team-card:hover,
+    .section-link a:hover span {
+        transform: none;
     }
 
 }
