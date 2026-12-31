@@ -1,7 +1,934 @@
-{% extends 'base.html' %}
 
-{% block title %}Игры{% endblock %}
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    Матчи | {{ site_settings.name|default:"FOOTBALL LEAGUE" }}
+{% endblock %}
 
 {% block content %}
-    <h1>Игры</h1>
+
+<section class="tournaments-page">
+
+    <div class="container">
+
+        <!-- Хлебные крошки -->
+
+        <div class="breadcrumbs">
+            <a href="{% url 'home' %}">Главная</a>
+            <span>/</span>
+            <span>Матчи</span>
+        </div>
+
+
+        <!-- Заголовок страницы -->
+
+        <div class="tournaments-page-heading">
+
+            <h1 class="section-title">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 21h8"/>
+                    <path d="M12 17v4"/>
+                    <path d="M7 4h10v8a5 5 0 0 1-10 0V4Z"/>
+                    <path d="M7 6H3v2a4 4 0 0 0 4 4"/>
+                    <path d="M17 6h4v2a4 4 0 0 1-4 4"/>
+                </svg>
+
+                Турниры лиги
+
+            </h1>
+
+            <p>
+                Следите за текущими соревнованиями,
+                предстоящими турнирами и результатами
+                прошедших сезонов.
+            </p>
+
+        </div>
+
+
+        <!-- ========================================
+             ТЕКУЩИЙ ТУРНИР
+        ========================================= -->
+
+        <section class="tournaments-section">
+
+            <div class="tournaments-section-heading">
+
+                <h2>
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="m10 8 6 4-6 4V8Z"/>
+                    </svg>
+
+                    Текущий турнир
+
+                </h2>
+
+            </div>
+
+
+            {% if active_tournament %}
+
+                <article class="tournament-card active-tournament-card">
+
+
+                    <!-- Изображение текущего турнира -->
+
+                    <div class="tournament-image-wrapper">
+
+                        {% if active_tournament.image %}
+
+                            <img
+                                class="tournament-image"
+                                src="{{ active_tournament.image.url }}"
+                                alt="{{ active_tournament.name }}"
+                            >
+
+                        {% else %}
+
+                            <img
+                                class="tournament-image"
+                                src="{% static 'img/default_tournament.svg' %}"
+                                alt="Изображение турнира отсутствует"
+                            >
+
+                        {% endif %}
+
+                        <div class="tournament-status">
+                            <span class="tournament-status-dot"></span>
+                            Идёт турнир
+                        </div>
+
+                    </div>
+
+
+                    <!-- Информация о турнире -->
+
+                    <div class="tournament-card-content">
+
+                        <h3 class="tournament-name">
+
+                            <a href="{{ active_tournament.detail_url|default:'#' }}">
+                                {{ active_tournament.name }}
+                            </a>
+
+                        </h3>
+
+                        <p class="tournament-format">
+                            {{ active_tournament.format_name|default:"Мини-футбол" }}
+                        </p>
+
+
+                        <!-- Даты проведения -->
+
+                        <div class="tournament-dates">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                                <path d="M16 3v4M8 3v4M3 10h18"/>
+                            </svg>
+
+                            <span>
+
+                                {% if active_tournament.start_date %}
+                                    {{ active_tournament.start_date|date:"d.m.Y" }}
+                                {% else %}
+                                    —
+                                {% endif %}
+
+                                —
+
+                                {% if active_tournament.end_date %}
+                                    {{ active_tournament.end_date|date:"d.m.Y" }}
+                                {% else %}
+                                    —
+                                {% endif %}
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- Статистика текущего турнира -->
+
+                        <div class="active-tournament-statistics">
+
+
+                            <!-- Количество команд -->
+
+                            <div class="tournament-stat">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                                </svg>
+
+                                <strong>
+                                    {{ active_tournament.teams_count|default:0 }}
+                                </strong>
+
+                                <span>Команд</span>
+
+                            </div>
+
+
+                            <!-- Сыгранные матчи -->
+
+                            <div class="tournament-stat">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="m12 7 5 4-2 6H9l-2-6z"/>
+                                    <path d="M12 7V2M17 11l5-2M15 17l3 3M9 17l-3 3M7 11 2 9"/>
+                                </svg>
+
+                                <strong>
+                                    {{ active_tournament.played_matches|default:0 }}
+                                    /
+                                    {{ active_tournament.total_matches|default:0 }}
+                                </strong>
+
+                                <span>Матчей сыграно</span>
+
+                            </div>
+
+
+                            <!-- Текущий тур -->
+
+                            <div class="tournament-stat">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                                    <path d="M16 3v4M8 3v4M3 10h18"/>
+                                </svg>
+
+                                <strong>
+                                    {{ active_tournament.current_round|default:0 }}
+                                    /
+                                    {{ active_tournament.total_rounds|default:0 }}
+                                </strong>
+
+                                <span>Текущий тур</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Прогресс турнира -->
+
+                        <div class="tournament-progress">
+
+                            <div class="tournament-progress-heading">
+
+                                <span>Ход турнира</span>
+
+                                <strong>
+                                    {{ active_tournament.progress|default:0 }}%
+                                </strong>
+
+                            </div>
+
+                            <progress
+                                class="tournament-progress-bar"
+                                value="{{ active_tournament.progress|default:0 }}"
+                                max="100"
+                                aria-label="Ход турнира"
+                            ></progress>
+
+                        </div>
+
+
+                        <!-- Переход на страницу турнира -->
+
+                        <a
+                            href="{{ active_tournament.detail_url|default:'#' }}"
+                            class="active-tournament-button"
+                        >
+
+                            Перейти к турниру
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+            {% else %}
+
+
+                <!-- Пустое состояние текущего турнира -->
+
+                <div class="tournaments-empty">
+
+                    <div class="tournaments-empty-icon">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="m10 8 6 4-6 4V8Z"/>
+                        </svg>
+
+                    </div>
+
+                    <h3>Нет активного турнира</h3>
+
+                    <p>
+                        Информация появится после начала турнира.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- ========================================
+             ПРЕДСТОЯЩИЕ ТУРНИРЫ
+        ========================================= -->
+
+        <section class="tournaments-section">
+
+            <div class="tournaments-section-heading">
+
+                <h2>
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M16 3v4M8 3v4M3 10h18"/>
+                        <path d="M12 13v3l2 1"/>
+                    </svg>
+
+                    Предстоящие турниры
+
+                </h2>
+
+                <span class="tournaments-count">
+                    Всего: {{ total_upcoming_tournaments|default:0 }}
+                </span>
+
+            </div>
+
+
+            <div class="tournaments-grid">
+
+                {% for tournament in upcoming_tournaments %}
+
+                    <article class="tournament-card">
+
+
+                        <!-- Изображение турнира -->
+
+                        <a
+                            href="{{ tournament.detail_url|default:'#' }}"
+                            class="tournament-image-wrapper"
+                        >
+
+                            {% if tournament.image %}
+
+                                <img
+                                    class="tournament-image"
+                                    src="{{ tournament.image.url }}"
+                                    alt="{{ tournament.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <img
+                                    class="tournament-image"
+                                    src="{% static 'img/default_tournament.svg' %}"
+                                    alt="Изображение турнира отсутствует"
+                                    loading="lazy"
+                                >
+
+                            {% endif %}
+
+                        </a>
+
+
+                        <!-- Информация о турнире -->
+
+                        <div class="tournament-card-content">
+
+                            <h3 class="tournament-name">
+
+                                <a href="{{ tournament.detail_url|default:'#' }}">
+                                    {{ tournament.name }}
+                                </a>
+
+                            </h3>
+
+                            <p class="tournament-format">
+                                {{ tournament.format_name|default:"Мини-футбол" }}
+                            </p>
+
+
+                            <!-- Даты проведения -->
+
+                            <div class="tournament-dates">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                                    <path d="M16 3v4M8 3v4M3 10h18"/>
+                                </svg>
+
+                                <span>
+
+                                    {% if tournament.start_date %}
+                                        {{ tournament.start_date|date:"d.m.Y" }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+
+                                    —
+
+                                    {% if tournament.end_date %}
+                                        {{ tournament.end_date|date:"d.m.Y" }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- Количество команд -->
+
+                            <div class="tournament-card-statistics">
+
+                                <div class="tournament-card-stat">
+
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                                    </svg>
+
+                                    <span>
+                                        {{ tournament.teams_count|default:0 }} команд
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Нижняя часть карточки -->
+
+                            <div class="tournament-card-footer">
+
+                                <span class="tournament-card-note">
+                                    Предстоит
+                                </span>
+
+                                <a
+                                    href="{{ tournament.detail_url|default:'#' }}"
+                                    class="tournament-details-link"
+                                >
+                                    Подробнее →
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                {% empty %}
+
+
+                    <!-- Пустое состояние предстоящих турниров -->
+
+                    <div class="tournaments-empty">
+
+                        <div class="tournaments-empty-icon">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                                <path d="M16 3v4M8 3v4M3 10h18"/>
+                                <path d="M12 13v3l2 1"/>
+                            </svg>
+
+                        </div>
+
+                        <h3>Нет предстоящих турниров</h3>
+
+                        <p>
+                            Здесь будут отображаться
+                            запланированные соревнования.
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Пагинация предстоящих турниров -->
+
+            {% if upcoming_page.has_other_pages %}
+
+                <div class="teams-pagination tournaments-pagination">
+
+                    <span class="pagination-info">
+
+                        Показано
+                        {{ upcoming_page.start_index }}–{{ upcoming_page.end_index }}
+                        из {{ upcoming_page.paginator.count }}
+
+                    </span>
+
+                    <nav
+                        class="pagination-buttons"
+                        aria-label="Страницы предстоящих турниров"
+                    >
+
+
+                        <!-- Предыдущая страница -->
+
+                        {% if upcoming_page.has_previous %}
+
+                            <a
+                                href="?upcoming_page={{ upcoming_page.previous_page_number }}&amp;completed_page={{ completed_page.number|default:1 }}"
+                                class="pagination-button"
+                                aria-label="Предыдущая страница"
+                            >
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"/>
+                                </svg>
+
+                            </a>
+
+                        {% else %}
+
+                            <button
+                                type="button"
+                                class="pagination-button"
+                                aria-label="Предыдущая страница"
+                                disabled
+                            >
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"/>
+                                </svg>
+
+                            </button>
+
+                        {% endif %}
+
+
+                        <!-- Номера страниц -->
+
+                        {% for page_number in upcoming_page.paginator.page_range %}
+
+                            <a
+                                href="?upcoming_page={{ page_number }}&amp;completed_page={{ completed_page.number|default:1 }}"
+                                class="pagination-button {% if page_number == upcoming_page.number %}active{% endif %}"
+                                {% if page_number == upcoming_page.number %}
+                                    aria-current="page"
+                                {% endif %}
+                            >
+
+                                {{ page_number }}
+
+                            </a>
+
+                        {% endfor %}
+
+
+                        <!-- Следующая страница -->
+
+                        {% if upcoming_page.has_next %}
+
+                            <a
+                                href="?upcoming_page={{ upcoming_page.next_page_number }}&amp;completed_page={{ completed_page.number|default:1 }}"
+                                class="pagination-button"
+                                aria-label="Следующая страница"
+                            >
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
+
+                            </a>
+
+                        {% else %}
+
+                            <button
+                                type="button"
+                                class="pagination-button"
+                                aria-label="Следующая страница"
+                                disabled
+                            >
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
+
+                            </button>
+
+                        {% endif %}
+
+                    </nav>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- ========================================
+             ЗАВЕРШЁННЫЕ ТУРНИРЫ
+        ========================================= -->
+
+        <section class="tournaments-section">
+
+            <div class="tournaments-section-heading">
+
+                <h2>
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 9-9"/>
+                        <path d="M3 3v9h9"/>
+                        <path d="M12 7v5l3 2"/>
+                    </svg>
+
+                    Завершённые турниры
+
+                </h2>
+
+                <span class="tournaments-count">
+                    Всего: {{ total_completed_tournaments|default:0 }}
+                </span>
+
+            </div>
+
+
+            <div class="tournaments-grid">
+
+                {% for tournament in completed_tournaments %}
+
+                    <article class="tournament-card">
+
+
+                        <!-- Изображение турнира -->
+
+                        <a
+                            href="{{ tournament.detail_url|default:'#' }}"
+                            class="tournament-image-wrapper"
+                        >
+
+                            {% if tournament.image %}
+
+                                <img
+                                    class="tournament-image"
+                                    src="{{ tournament.image.url }}"
+                                    alt="{{ tournament.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <img
+                                    class="tournament-image"
+                                    src="{% static 'img/default_tournament.svg' %}"
+                                    alt="Изображение турнира отсутствует"
+                                    loading="lazy"
+                                >
+
+                            {% endif %}
+
+                        </a>
+
+
+                        <!-- Информация о турнире -->
+
+                        <div class="tournament-card-content">
+
+                            <h3 class="tournament-name">
+
+                                <a href="{{ tournament.detail_url|default:'#' }}">
+                                    {{ tournament.name }}
+                                </a>
+
+                            </h3>
+
+                            <p class="tournament-format">
+                                {{ tournament.format_name|default:"Мини-футбол" }}
+                            </p>
+
+
+                            <!-- Даты проведения -->
+
+                            <div class="tournament-dates">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                                    <path d="M16 3v4M8 3v4M3 10h18"/>
+                                </svg>
+
+                                <span>
+
+                                    {% if tournament.start_date %}
+                                        {{ tournament.start_date|date:"d.m.Y" }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+
+                                    —
+
+                                    {% if tournament.end_date %}
+                                        {{ tournament.end_date|date:"d.m.Y" }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- Статистика завершённого турнира -->
+
+                            <div class="tournament-card-statistics">
+
+                                <div class="tournament-card-stat">
+
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                                    </svg>
+
+                                    <span>
+                                        {{ tournament.teams_count|default:0 }} команд
+                                    </span>
+
+                                </div>
+
+
+                                <div class="tournament-card-stat">
+
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <path d="m12 7 5 4-2 6H9l-2-6z"/>
+                                        <path d="M12 7V2M17 11l5-2M15 17l3 3M9 17l-3 3M7 11 2 9"/>
+                                    </svg>
+
+                                    <span>
+                                        {{ tournament.played_matches|default:0 }} матчей
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Победитель турнира -->
+
+                            <div class="tournament-winner">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M8 21h8"/>
+                                    <path d="M12 17v4"/>
+                                    <path d="M7 4h10v8a5 5 0 0 1-10 0V4Z"/>
+                                    <path d="M7 6H3v2a4 4 0 0 0 4 4"/>
+                                    <path d="M17 6h4v2a4 4 0 0 1-4 4"/>
+                                </svg>
+
+                                <div class="tournament-winner-information">
+
+                                    <span>Победитель</span>
+
+                                    <strong>
+
+                                        {% if tournament.winner %}
+                                            {{ tournament.winner.name }}
+                                        {% else %}
+                                            Не определён
+                                        {% endif %}
+
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Нижняя часть карточки -->
+
+                            <div class="tournament-card-footer">
+
+                                <a
+                                    href="{{ tournament.detail_url|default:'#' }}"
+                                    class="tournament-details-link"
+                                >
+                                    Результаты турнира →
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                {% empty %}
+
+
+                    <!-- Пустое состояние завершённых турниров -->
+
+                    <div class="tournaments-empty">
+
+                        <div class="tournaments-empty-icon">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 12a9 9 0 1 0 9-9"/>
+                                <path d="M3 3v9h9"/>
+                                <path d="M12 7v5l3 2"/>
+                            </svg>
+
+                        </div>
+
+                        <h3>Нет завершённых турниров</h3>
+
+                        <p>
+                            Результаты прошедших турниров
+                            появятся в этом разделе.
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Пагинация завершённых турниров -->
+
+            {% if completed_page.has_other_pages %}
+
+                <div class="teams-pagination tournaments-pagination">
+
+                    <span class="pagination-info">
+
+                        Показано
+                        {{ completed_page.start_index }}–{{ completed_page.end_index }}
+                        из {{ completed_page.paginator.count }}
+
+                    </span>
+
+                    <nav
+                        class="pagination-buttons"
+                        aria-label="Страницы завершённых турниров"
+                    >
+
+
+                        <!-- Предыдущая страница -->
+
+                        {% if completed_page.has_previous %}
+
+                            <a
+                                href="?upcoming_page={{ upcoming_page.number|default:1 }}&amp;completed_page={{ completed_page.previous_page_number }}"
+                                class="pagination-button"
+                                aria-label="Предыдущая страница"
+                            >
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"/>
+                                </svg>
+
+                            </a>
+
+                        {% else %}
+
+                            <button
+                                type="button"
+                                class="pagination-button"
+                                aria-label="Предыдущая страница"
+                                disabled
+                            >
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"/>
+                                </svg>
+
+                            </button>
+
+                        {% endif %}
+
+
+                        <!-- Номера страниц -->
+
+                        {% for page_number in completed_page.paginator.page_range %}
+
+                            <a
+                                href="?upcoming_page={{ upcoming_page.number|default:1 }}&amp;completed_page={{ page_number }}"
+                                class="pagination-button {% if page_number == completed_page.number %}active{% endif %}"
+                                {% if page_number == completed_page.number %}
+                                    aria-current="page"
+                                {% endif %}
+                            >
+
+                                {{ page_number }}
+
+                            </a>
+
+                        {% endfor %}
+
+
+                        <!-- Следующая страница -->
+
+                        {% if completed_page.has_next %}
+
+                            <a
+                                href="?upcoming_page={{ upcoming_page.number|default:1 }}&amp;completed_page={{ completed_page.next_page_number }}"
+                                class="pagination-button"
+                                aria-label="Следующая страница"
+                            >
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
+
+                            </a>
+
+                        {% else %}
+
+                            <button
+                                type="button"
+                                class="pagination-button"
+                                aria-label="Следующая страница"
+                                disabled
+                            >
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
+
+                            </button>
+
+                        {% endif %}
+
+                    </nav>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+</section>
+
 {% endblock %}

@@ -2435,3 +2435,875 @@ header nav a svg {
     }
 
 }
+
+
+/* ========================================
+   СТРАНИЦА ТУРНИРОВ
+======================================== */
+
+.tournaments-page {
+    padding: 30px 0 45px;
+}
+
+
+/* Заголовок страницы */
+
+.tournaments-page-heading {
+    margin-bottom: 35px;
+}
+
+.tournaments-page-heading .section-title {
+    margin-bottom: 14px;
+    font-size: 34px;
+}
+
+.tournaments-page-heading p {
+    margin: 0;
+    color: #78827b;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   КАТЕГОРИИ ТУРНИРОВ
+======================================== */
+
+.tournaments-section {
+    margin-bottom: 35px;
+}
+
+.tournaments-section:last-child {
+    margin-bottom: 0;
+}
+
+.tournaments-section + .tournaments-section {
+    padding-top: 30px;
+    border-top: 1px solid #dce4df;
+}
+
+.tournaments-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.tournaments-section-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.tournaments-section-heading h2 svg {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tournaments-count {
+    color: #78827b;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   СЕТКА ТУРНИРОВ
+======================================== */
+
+.tournaments-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+
+/* ========================================
+   КАРТОЧКА ТУРНИРА
+======================================== */
+
+.tournament-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid #e0e6e2;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s;
+}
+
+.tournament-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.065);
+}
+
+
+/* Изображение турнира */
+
+.tournament-image-wrapper {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background-color: #e7ece9;
+}
+
+.tournament-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.4s;
+}
+
+.tournament-card:hover .tournament-image {
+    transform: scale(1.025);
+}
+
+
+/* Основная информация */
+
+.tournament-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 13px;
+    padding: 24px;
+}
+
+.tournament-name {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.tournament-name a {
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 4px;
+}
+
+.tournament-name a:hover {
+    text-decoration: underline;
+}
+
+.tournament-format {
+    margin: 0;
+    color: #78827b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* Даты проведения */
+
+.tournament-dates {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #46534b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.tournament-dates svg,
+.tournament-card-stat svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ========================================
+   СТАТИСТИКА КАРТОЧЕК
+======================================== */
+
+.tournament-card-statistics {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 3px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e9e6;
+}
+
+.tournament-card-stat {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #46534b;
+    font-size: 13px;
+}
+
+
+/* Нижняя часть карточки */
+
+.tournament-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.tournament-card-note {
+    margin-right: auto;
+    color: #78827b;
+    font-size: 12px;
+}
+
+.tournament-details-link {
+    color: var(--primary-color);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    text-underline-offset: 4px;
+}
+
+.tournament-details-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   ТЕКУЩИЙ ТУРНИР
+======================================== */
+
+.active-tournament-card {
+    width: 100%;
+}
+
+.active-tournament-card .tournament-image {
+    aspect-ratio: 16 / 7;
+}
+
+.active-tournament-card .tournament-card-content {
+    gap: 18px;
+    padding: 30px;
+}
+
+.active-tournament-card .tournament-name {
+    font-size: 30px;
+}
+
+.active-tournament-card .tournament-format {
+    font-size: 15px;
+}
+
+.active-tournament-card .tournament-dates {
+    font-size: 14px;
+}
+
+
+/* Статус текущего турнира */
+
+.tournament-status {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background-color: #e7f3e9;
+    border: 1px solid #cce4d0;
+    border-radius: 6px;
+    color: #28743a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tournament-status-dot {
+    display: block;
+    width: 7px;
+    height: 7px;
+    background-color: #39884b;
+    border-radius: 50%;
+}
+
+
+/* Статистика текущего турнира */
+
+.active-tournament-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    padding: 24px 0;
+    border-top: 1px solid #e5e9e6;
+    border-bottom: 1px solid #e5e9e6;
+}
+
+.tournament-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-align: center;
+}
+
+.tournament-stat + .tournament-stat {
+    border-left: 1px solid #e5e9e6;
+}
+
+.tournament-stat svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tournament-stat strong {
+    color: var(--primary-color);
+    font-size: 27px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.tournament-stat span {
+    color: #78827b;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+
+/* ========================================
+   ПРОГРЕСС ТУРНИРА
+======================================== */
+
+.tournament-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tournament-progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.tournament-progress-heading span {
+    color: #78827b;
+    font-size: 13px;
+}
+
+.tournament-progress-heading strong {
+    color: var(--primary-color);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tournament-progress-bar {
+    display: block;
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #e7ece9;
+    border: none;
+    border-radius: 10px;
+}
+
+.tournament-progress-bar::-webkit-progress-bar {
+    background-color: #e7ece9;
+    border-radius: 10px;
+}
+
+.tournament-progress-bar::-webkit-progress-value {
+    background-color: var(--primary-color);
+    border-radius: 10px;
+}
+
+.tournament-progress-bar::-moz-progress-bar {
+    background-color: var(--primary-color);
+    border-radius: 10px;
+}
+
+
+/* ========================================
+   КНОПКА ТЕКУЩЕГО ТУРНИРА
+======================================== */
+
+.active-tournament-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 20px;
+    background-color: var(--primary-color);
+    border-radius: 8px;
+    color: var(--additional-color);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.active-tournament-button:hover {
+    opacity: 0.88;
+}
+
+.active-tournament-button svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ========================================
+   ПОБЕДИТЕЛЬ ТУРНИРА
+======================================== */
+
+.tournament-winner {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 15px;
+    background-color: #f5f7f6;
+    border-radius: 8px;
+}
+
+.tournament-winner > svg {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: #a88739;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tournament-winner-information {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.tournament-winner-information span {
+    color: #78827b;
+    font-size: 12px;
+}
+
+.tournament-winner-information strong {
+    color: var(--primary-color);
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   ПАГИНАЦИЯ ТУРНИРОВ
+======================================== */
+
+.tournaments-pagination {
+    margin-top: 24px;
+}
+
+.tournaments-pagination .pagination-buttons {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.tournaments-pagination .pagination-button {
+    text-decoration: none;
+}
+
+
+/* ========================================
+   ПУСТОЕ СОСТОЯНИЕ ТУРНИРОВ
+======================================== */
+
+.tournaments-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    grid-column: 1 / -1;
+    gap: 14px;
+    min-height: 240px;
+    padding: 35px 20px;
+    background-color: #ffffff;
+    border: 1px solid #e0e6e2;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.tournaments-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 5px;
+    background-color: #edf2ef;
+    border-radius: 50%;
+}
+
+.tournaments-empty-icon svg {
+    width: 38px;
+    height: 38px;
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.45;
+}
+
+.tournaments-empty h3 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.tournaments-empty p {
+    max-width: 420px;
+    margin: 0;
+    color: #78827b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   АДАПТАЦИЯ СТРАНИЦЫ ТУРНИРОВ
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .tournaments-grid {
+        gap: 18px;
+    }
+
+    .tournament-card-content {
+        padding: 20px;
+    }
+
+    .tournament-name {
+        font-size: 20px;
+    }
+
+    .active-tournament-card .tournament-card-content {
+        padding: 25px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .tournaments-page {
+        padding: 22px 0 30px;
+    }
+
+
+    /* Заголовок страницы */
+
+    .tournaments-page-heading {
+        margin-bottom: 25px;
+    }
+
+    .tournaments-page-heading .section-title {
+        margin-bottom: 10px;
+        font-size: 26px;
+    }
+
+    .tournaments-page-heading p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+
+    /* Категории турниров */
+
+    .tournaments-section {
+        margin-bottom: 25px;
+    }
+
+    .tournaments-section + .tournaments-section {
+        padding-top: 22px;
+    }
+
+    .tournaments-section-heading {
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+
+    .tournaments-section-heading h2 {
+        gap: 7px;
+        font-size: 19px;
+    }
+
+    .tournaments-section-heading h2 svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .tournaments-count {
+        font-size: 12px;
+    }
+
+
+    /* Карточки в один столбец */
+
+    .tournaments-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .tournament-card {
+        border-radius: 10px;
+    }
+
+    .tournament-card-content {
+        gap: 11px;
+        padding: 17px;
+    }
+
+    .tournament-name {
+        font-size: 19px;
+    }
+
+    .tournament-format {
+        font-size: 12px;
+    }
+
+    .tournament-dates {
+        font-size: 12px;
+    }
+
+    .tournament-card-statistics {
+        gap: 8px;
+        padding-top: 12px;
+    }
+
+    .tournament-card-stat {
+        font-size: 12px;
+    }
+
+    .tournament-details-link {
+        font-size: 12px;
+    }
+
+
+    /* Текущий турнир */
+
+    .active-tournament-card .tournament-image {
+        aspect-ratio: 16 / 9;
+    }
+
+    .active-tournament-card .tournament-card-content {
+        gap: 14px;
+        padding: 18px;
+    }
+
+    .active-tournament-card .tournament-name {
+        font-size: 23px;
+    }
+
+    .active-tournament-card .tournament-format,
+    .active-tournament-card .tournament-dates {
+        font-size: 12px;
+    }
+
+    .tournament-status {
+        top: 12px;
+        left: 12px;
+        padding: 7px 10px;
+        font-size: 11px;
+    }
+
+
+    /* Статистика текущего турнира */
+
+    .active-tournament-statistics {
+        gap: 7px;
+        padding: 18px 0;
+    }
+
+    .tournament-stat {
+        gap: 7px;
+    }
+
+    .tournament-stat svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .tournament-stat strong {
+        font-size: 21px;
+    }
+
+    .tournament-stat span {
+        font-size: 11px;
+    }
+
+
+    /* Прогресс и кнопка */
+
+    .tournament-progress-heading span,
+    .tournament-progress-heading strong {
+        font-size: 12px;
+    }
+
+    .active-tournament-button {
+        min-height: 44px;
+        font-size: 13px;
+    }
+
+
+    /* Победитель */
+
+    .tournament-winner {
+        gap: 10px;
+        padding: 11px 12px;
+    }
+
+    .tournament-winner > svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .tournament-winner-information strong {
+        font-size: 14px;
+    }
+
+
+    /* Пагинация */
+
+    .tournaments-pagination {
+        margin-top: 18px;
+    }
+
+
+    /* Пустое состояние */
+
+    .tournaments-empty {
+        min-height: 200px;
+        padding: 25px 15px;
+        gap: 12px;
+    }
+
+    .tournaments-empty-icon {
+        width: 65px;
+        height: 65px;
+    }
+
+    .tournaments-empty-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .tournaments-empty h3 {
+        font-size: 17px;
+    }
+
+    .tournaments-empty p {
+        font-size: 13px;
+    }
+
+}
+
+
+@media (max-width: 380px) {
+
+    .tournaments-section-heading h2 {
+        font-size: 17px;
+    }
+
+    .tournaments-count {
+        font-size: 11px;
+    }
+
+    .tournament-card-content,
+    .active-tournament-card .tournament-card-content {
+        padding: 14px;
+    }
+
+    .active-tournament-card .tournament-name {
+        font-size: 21px;
+    }
+
+    .tournament-stat strong {
+        font-size: 18px;
+    }
+
+    .tournament-stat span {
+        font-size: 10px;
+    }
+
+    .tournaments-empty {
+        min-height: 180px;
+        padding: 20px 10px;
+    }
+
+    .tournaments-empty h3 {
+        font-size: 16px;
+    }
+
+    .tournaments-empty p {
+        font-size: 12px;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tournament-card,
+    .tournament-image,
+    .active-tournament-button {
+        transition: none;
+    }
+
+    .tournament-card:hover,
+    .tournament-card:hover .tournament-image {
+        transform: none;
+    }
+
+}
