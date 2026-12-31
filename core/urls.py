@@ -5,5 +5,4 @@ urlpatterns = [
     path('', views.home, name='home'),
     path('tournaments/', views.tournaments, name='tournaments'),
     path('players/', views.players, name='players'),
-    path('teams/', views.teams, name='teams'),
 ]

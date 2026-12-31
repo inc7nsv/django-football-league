@@ -45,7 +45,7 @@
                     <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
                 </svg>
 
-                <strong>0</strong>
+                <strong>{{ total_teams }}</strong>
                 <span>Всего команд</span>
 
             </div>
@@ -104,7 +104,7 @@
 
             <!-- Количество найденных команд -->
             <div class="teams-found">
-                Найдено команд: <strong>0</strong>
+                Найдено команд: <strong>{{ total_teams }}</strong>
             </div>
 
             <!-- Таблица команд -->
@@ -273,9 +273,111 @@
                         </tr>
                     </thead>
 
-                    <tbody>
 
-                        <!-- Пустое состояние таблицы -->
+                <tbody>
+
+                    {% for team in teams %}
+
+                        <tr>
+
+                            <!-- Порядковый номер -->
+
+                            <td class="team-number-column">
+                                {{ forloop.counter }}
+                            </td>
+
+
+                            <!-- Эмблема и название команды -->
+
+                            <td class="team-name-column">
+
+                                <div class="table-team">
+
+                                    {% if team.logo %}
+
+                                        <img
+                                            src="{{ team.logo.url }}"
+                                            alt="{{ team.name }}"
+                                            loading="lazy"
+                                        >
+
+                                    {% else %}
+
+                                        <img
+                                            src="{% static 'img/default_team.svg' %}"
+                                            alt="Эмблема команды отсутствует"
+                                            loading="lazy"
+                                        >
+
+                                    {% endif %}
+
+                                    <a href="#" class="table-team-name">
+                                        {{ team.name }}
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Сыгранные матчи -->
+
+                            <td>0</td>
+
+
+                            <!-- Победы -->
+
+                            <td>0</td>
+
+
+                            <!-- Ничьи -->
+
+                            <td>0</td>
+
+
+                            <!-- Поражения -->
+
+                            <td>0</td>
+
+
+                            <!-- Забитые мячи -->
+
+                            <td>0</td>
+
+
+                            <!-- Пропущенные мячи -->
+
+                            <td>0</td>
+
+
+                            <!-- Разница мячей -->
+
+                            <td>0</td>
+
+
+                            <!-- Процент побед -->
+
+                            <td class="team-win-rate">0%</td>
+
+
+                            <!-- Количество игроков -->
+
+                            <td>0</td>
+
+
+                            <!-- Жёлтые карточки -->
+
+                            <td>0</td>
+
+
+                            <!-- Красные карточки -->
+
+                            <td>0</td>
+
+                        </tr>
+
+                    {% empty %}
+
                         <tr>
 
                             <td colspan="13" class="teams-empty-cell">
@@ -283,15 +385,15 @@
                                 <div class="teams-empty">
 
                                     <div class="teams-empty-icon">
+
                                         <img
                                             src="{% static 'img/default_team.svg' %}"
                                             alt=""
                                         >
+
                                     </div>
 
-                                    <h3>
-                                        Команды пока не добавлены
-                                    </h3>
+                                    <h3>Команды пока не добавлены</h3>
 
                                     <p>
                                         Информация о командах появится после
@@ -304,7 +406,10 @@
 
                         </tr>
 
-                    </tbody>
+                    {% endfor %}
+
+                </tbody>
+
 
                 </table>
 

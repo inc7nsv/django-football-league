@@ -306,42 +306,81 @@
 
         </h2>
 
+
         <div class="teams-grid">
 
-            {% for item in "1234" %}
+            {% for team in random_teams %}
 
                 <article class="team-card">
 
-                    <img class="team-logo"
-                         src="{% static 'img/default_team.svg' %}"
-                         alt="Эмблема команды отсутствует">
+                    {% if team %}
 
-                    <h3>Нет данных</h3>
+                        {% if team.logo %}
+                            <img
+                                class="team-logo"
+                                src="{{ team.logo.url }}"
+                                alt="{{ team.name }}"
+                            >
+                        {% else %}
+                            <img
+                                class="team-logo"
+                                src="{% static 'img/default_team.svg' %}"
+                                alt="Эмблема команды отсутствует"
+                            >
+                        {% endif %}
+
+                        <h3>{{ team.name }}</h3>
+
+                    {% else %}
+
+                        <img
+                            class="team-logo"
+                            src="{% static 'img/default_team.svg' %}"
+                            alt=""
+                        >
+
+                        <h3>Нет данных</h3>
+
+                    {% endif %}
 
                     <div class="team-players">
 
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
                             <circle cx="9" cy="7" r="4"/>
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                            <path d="M16 3a4 4 0 0 1 0 8"/>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+
                         </svg>
 
-                        0 игроков
+                        <span>0 игроков</span>
 
                     </div>
 
-                    <span class="team-details">
-                         <a href=#>
-                            Подробнее →
-                         </a>
-                    </span>
+                    <div class="team-details">
+
+                        {% if team %}
+                            <a href="#">Подробнее →</a>
+                        {% else %}
+                            <span class="team-details-disabled">
+                                Подробнее →
+                            </span>
+                        {% endif %}
+
+                    </div>
 
                 </article>
 
             {% endfor %}
 
         </div>
+
 
         <div class="section-link">
             <a href=#>
